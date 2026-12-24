@@ -34,6 +34,18 @@
     "months_ago": "{{count}} 個月前"
   },
   "templates": {
+    "daily_operations": {
+      "title": "每日營運診斷",
+      "summary": "根據已授權的店舖資料列出優先事項。"
+    },
+    "due_reviews": {
+      "title": "到期執行與成效複查",
+      "summary": "核對到期任務的執行證據及成效。"
+    },
+    "weekly_strategy": {
+      "title": "每週策略回測",
+      "summary": "複核案例並提出待核准的策略。"
+    },
     "daily_news": {
       "title": "每日新聞摘要",
       "summary": "搜尋並彙總今天的新聞給團隊"

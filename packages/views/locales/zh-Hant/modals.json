@@ -48,7 +48,8 @@
     "send": "傳送反饋",
     "sending": "傳送中...",
     "github_hint_prefix": "也可在以下平臺提交反饋：",
-    "github_hint_link": "GitHub"
+    "github_hint_link": "GitHub",
+    "local_hint": "意見回饋會提交給工作區管理員。"
   },
   "issue_picker": {
     "search_placeholder": "搜尋任務...",

@@ -3,7 +3,7 @@
     "open_in_desktop": "Open in Desktop"
   },
   "desktop": {
-    "link_other_instance": "The desktop app is connected to a different the platform instance.",
+    "link_other_instance": "The desktop app is connected to a different platform instance.",
     "link_workspace_unavailable": "This workspace is unavailable in the desktop app."
   },
   "inline_run": {
@@ -2359,7 +2359,7 @@
     "focus": "Switch to window",
     "focus_gone": "{{name}} is no longer running",
     "focus_unsupported": "The platform on this machine can't switch to app windows yet. Update the platform and try again.",
-    "focus_unavailable": "the platform's local service isn't running",
+    "focus_unavailable": "The platform's local service isn't running",
     "focus_failed": "Couldn't switch to {{name}}",
     "retry": "Retry",
     "dismiss": "Dismiss"

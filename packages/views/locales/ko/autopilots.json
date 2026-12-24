@@ -34,6 +34,18 @@
     "months_ago": "{{count}}개월 전"
   },
   "templates": {
+    "daily_operations": {
+      "title": "일일 운영 진단",
+      "summary": "승인된 데이터로 우선순위를 정합니다."
+    },
+    "due_reviews": {
+      "title": "기한이 된 조치 검토",
+      "summary": "실행 근거와 결과를 검토합니다."
+    },
+    "weekly_strategy": {
+      "title": "주간 전략 검토",
+      "summary": "사례를 검토하고 전략을 제안합니다."
+    },
     "daily_news": {
       "title": "일일 뉴스 요약",
       "summary": "오늘의 뉴스를 찾아 팀이 볼 수 있게 요약합니다"

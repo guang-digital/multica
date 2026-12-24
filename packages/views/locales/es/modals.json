@@ -29,7 +29,8 @@
     "send": "Enviar comentarios",
     "sending": "Enviando…",
     "github_hint_prefix": "También puedes enviar comentarios en ",
-    "github_hint_link": "GitHub"
+    "github_hint_link": "GitHub",
+    "local_hint": "Los comentarios se comparten con el administrador del espacio de trabajo."
   },
   "issue_picker": {
     "search_placeholder": "Buscar tareas...",

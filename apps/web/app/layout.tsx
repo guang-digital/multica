@@ -108,7 +108,7 @@ export const metadata: Metadata = {
   // manifest's `display` instead (honoured since iOS 16.4).
   appleWebApp: {
     capable: true,
-    title: "电商运营工作台",
+    title: "电商智能运营工作台",
     // `default` keeps the web view below the status bar, which iOS paints in
     // the theme colour with legible text. `black-translucent` would put the
     // page under it too, but always draws the status text white, unreadable
@@ -117,7 +117,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "电商运营工作台",
+    siteName: "电商智能运营工作台",
     locale: "en_US",
   },
   twitter: {

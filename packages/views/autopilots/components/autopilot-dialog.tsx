@@ -94,7 +94,7 @@ export type AutopilotDialogProps =
       onOpenChange: (v: boolean) => void;
       onOpenChangeComplete?: (open: boolean) => void;
       initial?: Partial<AutopilotInitial>;
-      initialSchedule?: Pick<ScheduleConfig, "time" | "days">;
+      initialSchedule?: Pick<ScheduleConfig, "time" | "days"> & Partial<Pick<ScheduleConfig, "timezone">>;
     }
   | {
       mode: "edit";

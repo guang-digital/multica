@@ -27,6 +27,7 @@ import { useAuthStore } from "@multica/core/auth";
 import { useConfigStore } from "@multica/core/config";
 import { workspaceKeys } from "@multica/core/workspace/queries";
 import { api } from "@multica/core/api";
+import { ApiError } from "@multica/core/api/errors";
 import type { User } from "@multica/core/types";
 import { useT } from "../i18n";
 import {
@@ -195,18 +196,23 @@ export function LoginPage({
       setError("");
       try {
         await useAuthStore.getState().sendCode(email);
-        setStep("code");
-        setCode("");
-        setCooldown(60);
       } catch (err) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : `${t(($) => $.errors.send_failed)} ${t(($) => $.errors.server_unreachable)}`,
-        );
+        // A recent code is still redeemable, including after a page refresh.
+        if (!(err instanceof ApiError && err.status === 429 &&
+              err.message === "please wait before requesting another code")) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : `${t(($) => $.errors.send_failed)} ${t(($) => $.errors.server_unreachable)}`,
+          );
+          return;
+        }
       } finally {
         setLoading(false);
       }
+      setStep("code");
+      setCode("");
+      setCooldown(60);
     },
     [email, t],
   );

@@ -34,6 +34,18 @@
     "months_ago": "{{count}} か月前"
   },
   "templates": {
+    "daily_operations": {
+      "title": "毎日の運営診断",
+      "summary": "許可されたデータから優先事項を整理します。"
+    },
+    "due_reviews": {
+      "title": "期限を迎えた施策の確認",
+      "summary": "実行記録と結果を確認します。"
+    },
+    "weekly_strategy": {
+      "title": "週間戦略レビュー",
+      "summary": "事例を検証し、承認用の戦略案をまとめます。"
+    },
     "daily_news": {
       "title": "日次ニュースダイジェスト",
       "summary": "今日のニュースを検索し、チーム向けに要約します"

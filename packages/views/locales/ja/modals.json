@@ -48,7 +48,8 @@
     "send": "フィードバックを送信",
     "sending": "送信中…",
     "github_hint_prefix": "こちらでもフィードバックを送れます：",
-    "github_hint_link": "GitHub"
+    "github_hint_link": "GitHub",
+    "local_hint": "フィードバックはワークスペース管理者に共有されます。"
   },
   "issue_picker": {
     "search_placeholder": "タスクを検索...",

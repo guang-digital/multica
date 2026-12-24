@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { cn } from "../../lib/utils";
 
-export const COMMERCE_BRAND_NAME = "电商运营工作台";
+export const COMMERCE_BRAND_NAME = "电商智能运营工作台";
 export const COMMERCE_BRAND_EN = "Agentic Commerce";
 
 /**

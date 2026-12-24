@@ -34,6 +34,18 @@
     "months_ago": "il y a {{count}} mois"
   },
   "templates": {
+    "daily_operations": {
+      "title": "Diagnostic quotidien",
+      "summary": "Prioriser les actions à partir des données autorisées."
+    },
+    "due_reviews": {
+      "title": "Suivi des actions à échéance",
+      "summary": "Examiner les preuves et les résultats."
+    },
+    "weekly_strategy": {
+      "title": "Revue stratégique hebdomadaire",
+      "summary": "Évaluer les cas et proposer des stratégies."
+    },
     "daily_news": {
       "title": "Revue de presse quotidienne",
       "summary": "Rechercher et résumer l'actualité du jour pour l'équipe"
