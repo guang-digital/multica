@@ -2,10 +2,16 @@ package service
 
 import (
 	"bytes"
+	"encoding/json"
 	"io"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
 	"os"
 	"strings"
 	"testing"
+
+	"github.com/resend/resend-go/v2"
 )
 
 func captureStdout(t *testing.T, fn func()) string {
@@ -80,5 +86,28 @@ func TestSendVerificationCodeNeverLogsCodeWhenSMTPConfigured(t *testing.T) {
 	}
 	if strings.Contains(sendErr.Error(), secretCode) {
 		t.Fatalf("error message leaked verification code: %q", sendErr.Error())
+	}
+}
+
+func TestVerificationEmailBrandOnResend(t *testing.T) {
+	var message resend.SendEmailRequest
+	endpoint := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if err := json.NewDecoder(r.Body).Decode(&message); err != nil {
+			t.Error(err)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"id":"test"}`)
+	}))
+	defer endpoint.Close()
+	client := resend.NewClient("test-only")
+	client.BaseURL, _ = url.Parse(endpoint.URL + "/")
+	svc := &EmailService{client: client, fromEmail: "noreply@agenticmerx.cn"}
+	if err := svc.SendVerificationCode("user@example.com", "123456"); err != nil {
+		t.Fatal(err)
+	}
+	if message.Subject != "电商智能运营工作台登录验证码" || message.From != svc.fromEmail ||
+		!strings.Contains(message.Html, "123456") || !strings.Contains(message.Html, "10 分钟") ||
+		strings.Contains(strings.ToLower(message.Html), "multica") {
+		t.Error("unexpected verification email content")
 	}
 }

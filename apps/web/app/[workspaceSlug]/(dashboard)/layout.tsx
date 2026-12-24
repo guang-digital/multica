@@ -26,7 +26,7 @@ function CommerceNavigation() {
 
   return (
     <nav
-      aria-label="电商运营工作台"
+      aria-label="电商智能运营工作台"
       className="flex min-w-0 shrink-0 items-center gap-3 overflow-x-auto border-b border-border px-3 py-2"
     >
       <span className="shrink-0 text-label font-semibold text-foreground">

@@ -34,6 +34,18 @@
     "months_ago": "{{count}} 个月前"
   },
   "templates": {
+    "daily_operations": {
+      "title": "每日经营诊断",
+      "summary": "核对获授权的店铺数据，提出最多三项优先事项。"
+    },
+    "due_reviews": {
+      "title": "到期执行与效果复查",
+      "summary": "检查到期任务的执行证据，复核经营效果。"
+    },
+    "weekly_strategy": {
+      "title": "周度策略回测",
+      "summary": "回看结果已成熟的案例，提出待审批的策略。"
+    },
     "daily_news": {
       "title": "每日新闻摘要",
       "summary": "搜索并汇总今天的新闻给团队"

@@ -34,6 +34,18 @@
     "months_ago": "Hace {{count}}m"
   },
   "templates": {
+    "daily_operations": {
+      "title": "Diagnóstico diario",
+      "summary": "Priorizar las acciones con datos autorizados."
+    },
+    "due_reviews": {
+      "title": "Revisión de acciones pendientes",
+      "summary": "Revisar la ejecución y los resultados."
+    },
+    "weekly_strategy": {
+      "title": "Revisión semanal de estrategia",
+      "summary": "Evaluar casos y proponer estrategias."
+    },
     "daily_news": {
       "title": "Resumen diario de noticias",
       "summary": "Busca y resume las noticias de hoy para el equipo"

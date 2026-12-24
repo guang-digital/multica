@@ -48,7 +48,8 @@
     "send": "Enviar feedback",
     "sending": "Enviando...",
     "github_hint_prefix": "Você também pode enviar feedback no ",
-    "github_hint_link": "GitHub"
+    "github_hint_link": "GitHub",
+    "local_hint": "O feedback é compartilhado com o administrador do espaço de trabalho."
   },
   "issue_picker": {
     "search_placeholder": "Buscar tarefas...",

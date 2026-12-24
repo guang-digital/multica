@@ -169,9 +169,9 @@ describe("AutopilotsPage", () => {
   });
 
   it("consumes ?template once and keeps the other params", async () => {
-    mount("/ws/autopilots?template=bug_triage&keep=yes");
+    mount("/ws/autopilots?template=weekly_strategy&keep=yes");
 
-    expect(await screen.findByRole("dialog")).toHaveTextContent("Bug triage");
+    expect(await screen.findByRole("dialog")).toHaveTextContent("Weekly strategy review");
     await waitFor(() => expect(currentPath).toBe("/ws/autopilots?keep=yes"));
   });
 
@@ -182,13 +182,24 @@ describe("AutopilotsPage", () => {
 
     const templates = await screen.findByRole("list", { name: "Start from a template" });
     expect(screen.getByRole("heading", { name: "Let agents start work on their own" })).toBeVisible();
-    expect(within(templates).getAllByRole("button")).toHaveLength(6);
-    expect(within(templates).getByRole("button", { name: /Bug triage/ })).toHaveTextContent(
-      /Mon–Fri/,
+    expect(within(templates).getAllByRole("button")).toHaveLength(3);
+    expect(within(templates).getByRole("button", { name: /Weekly strategy review/ })).toHaveTextContent(
+      /Mon/,
     );
 
-    await user.click(within(templates).getByRole("button", { name: /Bug triage/ }));
-    expect(await screen.findByRole("dialog")).toHaveTextContent("Bug triage");
+    await user.click(within(templates).getByRole("button", { name: /Weekly strategy review/ }));
+    expect(await screen.findByRole("dialog")).toHaveTextContent("Weekly strategy review");
+  });
+
+  it("opens the seeded daily plan instead of creating another one", async () => {
+    vi.mocked(api.listAutopilots).mockResolvedValue({
+      autopilots: [autopilot("daily", "电商 · 每日经营诊断", "paused")], total: 1,
+    });
+    const user = userEvent.setup();
+    mount();
+    await user.click(await screen.findByRole("button", { name: "Daily operations review" }));
+    expect(currentPath).toBe("/ws/autopilots/daily");
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("keeps create reachable when the list fails to load", async () => {

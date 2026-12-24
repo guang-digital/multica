@@ -3,6 +3,7 @@ import { render, screen, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement, ReactNode } from "react";
 import { I18nProvider } from "@multica/core/i18n/react";
+import { ApiError } from "@multica/core/api/errors";
 import enCommon from "../locales/en/common.json";
 import enAuth from "../locales/en/auth.json";
 import enSettings from "../locales/en/settings.json";
@@ -252,6 +253,16 @@ describe("LoginPage", () => {
       ).toBeInTheDocument();
     });
     expect(screen.getByText(/test@example.com/)).toBeInTheDocument();
+  });
+
+  it("accepts an existing code when another request is in the email cooldown", async () => {
+    mockSendCode.mockRejectedValueOnce(new ApiError("please wait before requesting another code", 429, "Too Many Requests"));
+    renderWithI18n(<LoginPage onSuccess={onSuccess} />);
+    const user = userEvent.setup();
+    await user.type(screen.getByLabelText(/email/i), "test@example.com");
+    await user.click(screen.getByRole("button", { name: /continue/i }));
+    expect(await screen.findByText(/check your email/i)).toBeInTheDocument();
+    expect(mockSendCode).toHaveBeenCalledTimes(1);
   });
 
   it("autofocuses the OTP input when the code step opens", async () => {

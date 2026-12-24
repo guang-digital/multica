@@ -61,7 +61,7 @@
   "lark_bind": {
     "page_title": "关联飞书 / Lark 账号",
     "redeeming": "正在关联账号...",
-    "needs_auth_description": "登录电商运营工作台，将你的飞书 / Lark 账号关联到当前账号。",
+    "needs_auth_description": "登录电商智能运营工作台，将你的飞书 / Lark 账号关联到当前账号。",
     "sign_in": "登录",
     "done_title": "关联成功",
     "done_description": "下次在飞书 / Lark 向机器人发送消息时，会直接送达对应的智能体。你可以关闭此页面。",
@@ -76,7 +76,7 @@
   "slack_bind": {
     "page_title": "关联 Slack 账号",
     "redeeming": "正在关联账号...",
-    "needs_auth_description": "登录电商运营工作台，将你的 Slack 账号关联到当前账号。",
+    "needs_auth_description": "登录电商智能运营工作台，将你的 Slack 账号关联到当前账号。",
     "sign_in": "登录",
     "done_title": "关联成功",
     "done_description": "下次在 Slack 向机器人发送消息时，会直接送达对应的智能体。你可以关闭此页面。",
@@ -91,7 +91,7 @@
   "dingtalk_bind": {
     "page_title": "关联钉钉账号",
     "redeeming": "正在关联账号...",
-    "needs_auth_description": "登录电商运营工作台，将你的钉钉账号关联到当前账号。",
+    "needs_auth_description": "登录电商智能运营工作台，将你的钉钉账号关联到当前账号。",
     "sign_in": "登录",
     "done_title": "关联成功",
     "done_description": "下次在钉钉向机器人发送消息时，会直接送达对应的智能体。你可以关闭此页面。",
@@ -106,7 +106,7 @@
   "telegram_bind": {
     "page_title": "绑定你的 Telegram 账号",
     "redeeming": "正在关联账号...",
-    "needs_auth_description": "登录电商运营工作台，将你的 Telegram 账号关联到当前账号。",
+    "needs_auth_description": "登录电商智能运营工作台，将你的 Telegram 账号关联到当前账号。",
     "sign_in": "登录",
     "done_title": "关联成功",
     "done_description": "下次在 Telegram 向机器人发送消息时，会直接送达对应的智能体。你可以关闭此页面。",
@@ -125,7 +125,7 @@
   "wecom_bind": {
     "page_title": "关联企业微信账号",
     "redeeming": "正在关联账号...",
-    "needs_auth_description": "登录电商运营工作台，将你的企业微信账号关联到当前账号。",
+    "needs_auth_description": "登录电商智能运营工作台，将你的企业微信账号关联到当前账号。",
     "sign_in": "登录",
     "done_title": "关联成功",
     "done_description": "下次在企业微信向机器人发送消息时，会直接送达对应的智能体。你可以关闭此页面。",

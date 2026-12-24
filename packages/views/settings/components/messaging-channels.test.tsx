@@ -163,13 +163,6 @@ describe("agent messaging channels", () => {
       );
       fireEvent.click(await screen.findByRole("menuitem", { name: label }));
       expect(state.open).toHaveBeenCalledWith(`https://${host}/app/cli_a%26b`);
-      fireEvent.click(screen.getByRole("button", { name: "Manage Lark" }));
-      fireEvent.click(
-        await screen.findByRole("menuitem", { name: "Troubleshooting" }),
-      );
-      expect(state.open).toHaveBeenCalledWith(
-        "https://multica.ai/docs/lark-bot-integration",
-      );
     },
   );
 
@@ -452,9 +445,7 @@ describe("shared connection dialog", () => {
       qr.compareDocumentPosition(guide) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     fireEvent.click(guide);
-    expect(state.open).toHaveBeenCalledWith(
-      "https://multica.ai/docs/weixin-bot-integration",
-    );
+    expect(state.open).not.toHaveBeenCalled();
     // The footer's Close; the header's icon button shares the name.
     fireEvent.click(screen.getAllByRole("button", { name: "Close" })[0]!);
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

@@ -48,7 +48,8 @@
     "send": "Envoyer le retour",
     "sending": "Envoi…",
     "github_hint_prefix": "Vous pouvez aussi envoyer vos commentaires sur ",
-    "github_hint_link": "GitHub"
+    "github_hint_link": "GitHub",
+    "local_hint": "Les commentaires sont partagés avec l'administrateur de l'espace de travail."
   },
   "issue_picker": {
     "search_placeholder": "Rechercher des tâches...",

@@ -142,7 +142,7 @@ export function CommerceHomePage() {
     <div className="min-h-full bg-[#f7f4ee] text-[#14201b] antialiased">
       <header className="sticky top-0 z-40 border-b border-[#14201b]/8 bg-[#f7f4ee]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-          <a href="/" aria-label="电商运营工作台首页" className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4f]">
+          <a href="/" aria-label="电商智能运营工作台首页" className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4f]">
             <CommerceLockup />
           </a>
           <nav className="hidden items-center gap-1 md:flex" aria-label="首页导航">

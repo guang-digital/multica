@@ -434,19 +434,32 @@ function AutopilotList() {
     setCreateOpen(true);
   };
 
+  const findExistingPlan = (template: AutopilotTemplate) => {
+    const title = t(($) => $.templates[template.id].title);
+    return autopilots.find((plan) =>
+      plan.status !== "archived" && (plan.title === template.seedTitle || plan.title === title),
+    );
+  };
+
   // The Autopilots panel links here with `?create` or `?template=<id>`.
   const createParam = navigation.searchParams.get("create");
   const templateParam = navigation.searchParams.get("template");
   useEffect(() => {
     if (createParam === null && templateParam === null) return;
-    setSelectedTemplate(AUTOPILOT_TEMPLATES.find((tpl) => tpl.id === templateParam) ?? null);
-    setCreateOpen(true);
+    const template = AUTOPILOT_TEMPLATES.find((tpl) => tpl.id === templateParam);
+    if (template && isLoading) return;
+    const existing = template && findExistingPlan(template);
+    if (existing) {
+      navigation.replace(wsPaths.autopilotDetail(existing.id));
+      return;
+    }
+    openCreate(template);
     const params = new URLSearchParams(navigation.searchParams);
     params.delete("create");
     params.delete("template");
     navigation.replace(`${navigation.pathname}${params.size ? `?${params}` : ""}${navigation.hash}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- consume the intent once per URL change
-  }, [createParam, templateParam]);
+  }, [createParam, templateParam, isLoading]);
 
   const selectedRows = rows.filter((a) => selectedIds.has(a.id));
 
@@ -497,6 +510,21 @@ function AutopilotList() {
           </>
         }
       />
+
+      {!isLoading && !listError && totalCount > 0 && (
+        <nav aria-label={t(($) => $.intro.templates)} className="flex flex-wrap gap-2 border-b px-4 py-2">
+          {AUTOPILOT_TEMPLATES.map((template) => {
+            const title = t(($) => $.templates[template.id].title);
+            const existing = findExistingPlan(template);
+            return (
+              <Button key={template.id} size="sm" variant="outline"
+                onClick={() => existing ? navigation.push(wsPaths.autopilotDetail(existing.id)) : openCreate(template)}>
+                {title}
+              </Button>
+            );
+          })}
+        </nav>
+      )}
 
       {listError ? (
         <CollectionPageState
@@ -555,9 +583,6 @@ function AutopilotList() {
           initial={
             selectedTemplate
               ? {
-                  // Template title pulls from i18n so the user-visible default
-                  // matches their locale, while the prompt body stays raw EN
-                  // since it's injected directly into the agent task.
                   title: t(($) => $.templates[selectedTemplate.id].title),
                   description: selectedTemplate.prompt,
                 }

@@ -19,7 +19,7 @@
   },
   "creation_disabled": {
     "title": "Workspace creation is disabled",
-    "description": "This the platform instance does not allow new workspaces to be created. Ask your administrator for an invitation to an existing workspace."
+    "description": "This platform instance does not allow new workspaces to be created. Ask your administrator for an invitation to an existing workspace."
   },
   "no_access": {
     "title": "Workspace not available",

@@ -47,7 +47,7 @@ export function AutopilotsIntro({
       >
         {AUTOPILOT_TEMPLATES.map((tpl) => {
           const Icon = tpl.icon;
-          const schedule = describeSchedule({ ...tpl.schedule, timezone: "UTC", raw: null });
+          const schedule = describeSchedule(tpl.schedule);
           return (
             <li key={tpl.id} className="flex">
               <button
@@ -68,7 +68,7 @@ export function AutopilotsIntro({
                   {schedule && (
                     <span className="mt-2 flex items-center gap-1 text-micro text-muted-foreground">
                       <CalendarClock aria-hidden="true" className="size-3 shrink-0" />
-                      <span className="truncate">{schedule}</span>
+                      <span className="truncate">{schedule} · {tpl.schedule.timezone}</span>
                     </span>
                   )}
                 </span>

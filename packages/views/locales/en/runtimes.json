@@ -526,7 +526,7 @@
   },
   "qoder": {
     "title": "Qoder Cloud Agents runtime",
-    "description": "Connect Qoder Cloud Agents. the platform manages execution and stores credentials encrypted. Workspace administrators can change this configuration.",
+    "description": "Connect Qoder Cloud Agents. The platform manages execution and stores credentials encrypted. Workspace administrators can change this configuration.",
     "loading": "Loading...",
     "unavailable": "Qoder Cloud Agents isn't enabled on this server yet. A server administrator needs to configure credential encryption (MULTICA_VCS_SECRET_KEY).",
     "online": "Online",
@@ -569,7 +569,7 @@
     "cloud_description": "Run agents in Qoder Cloud using a shared connection, without maintaining a local host.",
     "configure_credentials": "Configure credentials",
     "add_agent": "Add agent",
-    "add_agent_description": "Create a the platform agent linked to an existing agent in Qoder Cloud Agents. It will use the environment and credentials configured for Qoder Cloud.",
+    "add_agent_description": "Create a platform agent linked to an existing agent in Qoder Cloud Agents. It will use the environment and credentials configured for Qoder Cloud.",
     "agent_name": "Agent name",
     "cancel": "Cancel",
     "shared_credentials_hint": "Credentials are shared within this workspace. PATs are encrypted and never displayed after saving.",

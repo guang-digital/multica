@@ -34,6 +34,18 @@
     "months_ago": "{{count}}mo ago"
   },
   "templates": {
+    "daily_operations": {
+      "title": "Daily operations review",
+      "summary": "Review the latest authorized store data and prioritize up to three actions."
+    },
+    "due_reviews": {
+      "title": "Follow up on due actions",
+      "summary": "Check execution evidence and review outcomes for actions due today."
+    },
+    "weekly_strategy": {
+      "title": "Weekly strategy review",
+      "summary": "Review completed cases and prepare candidate strategies for approval."
+    },
     "daily_news": {
       "title": "Daily news digest",
       "summary": "Search and summarize today's news for the team"

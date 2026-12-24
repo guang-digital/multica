@@ -15,7 +15,7 @@ export const PWA_START_URL = "/inbox";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "电商运营工作台",
+    name: "电商智能运营工作台",
     short_name: "电商运营",
     description:
       "面向 Amazon 店铺运营的多智能体协作工作台，带有今日清单、岗位团队和自动化。",
