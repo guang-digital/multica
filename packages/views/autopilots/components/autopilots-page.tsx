@@ -54,7 +54,7 @@ import {
   AutopilotBatchToolbar,
   AutopilotRowActions,
 } from "./autopilot-list-actions";
-import { AUTOPILOT_TEMPLATES, type AutopilotTemplate } from "./autopilot-templates";
+import { AUTOPILOT_TEMPLATES, templateTitles, type AutopilotTemplate } from "./autopilot-templates";
 import { isWakeupsTab } from "./wakeups-tab";
 import { AutopilotsIntro } from "./autopilots-intro";
 import { useLocale, useT, useTimeAgo } from "../../i18n";
@@ -435,10 +435,8 @@ function AutopilotList() {
   };
 
   const findExistingPlan = (template: AutopilotTemplate) => {
-    const title = t(($) => $.templates[template.id].title);
-    return autopilots.find((plan) =>
-      plan.status !== "archived" && (plan.title === template.seedTitle || plan.title === title),
-    );
+    const titles = templateTitles(template);
+    return autopilots.find((plan) => plan.status !== "archived" && titles.has(plan.title));
   };
 
   // The Autopilots panel links here with `?create` or `?template=<id>`.

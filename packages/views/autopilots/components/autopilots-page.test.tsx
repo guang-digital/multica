@@ -168,6 +168,19 @@ describe("AutopilotsPage", () => {
     expect(await screen.findByRole("dialog")).toHaveTextContent("Blank autopilot");
   });
 
+  it("opens a plan created in another locale and ignores archived matches", async () => {
+    vi.mocked(api.listAutopilots).mockResolvedValue({
+      autopilots: [
+        autopilot("old", "Daily operations review", "archived"),
+        autopilot("daily", "每日经营诊断", "paused"),
+      ],
+      total: 2,
+    });
+    mount("/ws/autopilots?template=daily_operations");
+    await waitFor(() => expect(currentPath).toBe("/ws/autopilots/daily"));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("consumes ?template once and keeps the other params", async () => {
     mount("/ws/autopilots?template=weekly_strategy&keep=yes");
 

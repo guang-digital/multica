@@ -1,4 +1,13 @@
 import { BarChart3, CalendarClock, FileSearch, type IconComponent } from "@multica/ui/icons";
+import en from "../../locales/en/autopilots.json";
+import es from "../../locales/es/autopilots.json";
+import fr from "../../locales/fr/autopilots.json";
+import ja from "../../locales/ja/autopilots.json";
+import ko from "../../locales/ko/autopilots.json";
+import ptBR from "../../locales/pt-BR/autopilots.json";
+import ru from "../../locales/ru/autopilots.json";
+import zhHans from "../../locales/zh-Hans/autopilots.json";
+import zhHant from "../../locales/zh-Hant/autopilots.json";
 import { parseCron } from "./schedule-editor/cron-mapping";
 import type { ScheduleConfig } from "./schedule-editor/model";
 
@@ -8,6 +17,16 @@ export interface AutopilotTemplate {
   prompt: string;
   icon: IconComponent;
   schedule: ScheduleConfig;
+}
+
+// Plans created from a template persist the creator's localized title.
+const translations = [en, es, fr, ja, ko, ptBR, ru, zhHans, zhHant];
+
+export function templateTitles(template: AutopilotTemplate) {
+  return new Set([
+    template.seedTitle,
+    ...translations.map((messages) => messages.templates[template.id].title),
+  ]);
 }
 
 export const AUTOPILOT_TEMPLATES: AutopilotTemplate[] = [
