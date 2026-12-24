@@ -88,13 +88,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.multica.ai"),
   title: {
     default: SITE_TITLE,
     template: TITLE_TEMPLATE,
   },
   description:
-    "The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board — run recurring engineering work and review every result.",
+    "面向 Amazon 店铺运营的多智能体协作工作台：每日有序清单、证据与反证、独立 Eval 复核和可追溯的经营闭环。",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     shortcut: ["/favicon.svg"],
@@ -109,7 +108,7 @@ export const metadata: Metadata = {
   // manifest's `display` instead (honoured since iOS 16.4).
   appleWebApp: {
     capable: true,
-    title: "Multica",
+    title: "电商运营工作台",
     // `default` keeps the web view below the status bar, which iOS paints in
     // the theme colour with legible text. `black-translucent` would put the
     // page under it too, but always draws the status text white, unreadable
@@ -118,13 +117,11 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "Multica",
+    siteName: "电商运营工作台",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    site: "@MulticaAI",
-    creator: "@MulticaAI",
   },
   alternates: {
     canonical: "/",

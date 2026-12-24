@@ -408,7 +408,7 @@ describe("CodeTab — pull requests", () => {
       screen.getByRole("radio", { name: /Managed Bot identity/i }),
     ).toHaveAttribute("aria-checked", "true");
     expect(
-      screen.getByText("Co-authored-by: multica-agent <github@multica.ai>"),
+      screen.getByText("Co-authored-by: commerce-agent <agent@local>"),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/applies only to non-managed repositories/i),

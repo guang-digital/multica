@@ -235,9 +235,6 @@ describe("LoginPage", () => {
           "multica://auth/callback?token=handoff-jwt",
         );
       });
-      expect(
-        await screen.findByRole("button", { name: "Open Multica Desktop" }),
-      ).toBeInTheDocument();
     } finally {
       Object.defineProperty(window, "location", {
         configurable: true,

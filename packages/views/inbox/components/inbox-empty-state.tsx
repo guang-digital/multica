@@ -22,7 +22,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@multica/ui/components/ui/empty";
-import { MulticaBleedMark } from "@multica/ui/components/common/multica-graphics";
+import { CommerceMark } from "@multica/ui/components/common/commerce-brand";
 import {
   undoArchiveInboxBatch,
   undoUnsubscribeArchiveInbox,
@@ -272,10 +272,9 @@ export function InboxEmptyState({
 
   return (
     <Empty className="relative min-h-0 overflow-hidden">
-      <MulticaBleedMark
-        key={bleedKey}
-        enterDelay={rises ? 0.2 : undefined}
-        className="pointer-events-none absolute -right-[14%] -bottom-[26%] w-[min(560px,58%)] text-muted"
+      <CommerceMark
+        size={420}
+        className="pointer-events-none absolute -right-[14%] -bottom-[26%] w-[min(560px,58%)] opacity-15"
       />
       <EmptyHeader
         key={`card-${bleedKey}`}

@@ -147,10 +147,10 @@ describe("LoginPage", () => {
     expect(screen.queryByText(/your session expired/i)).not.toBeInTheDocument();
   });
 
-  it("renders email form with 'Sign in to Multica' title", () => {
+  it("renders email form with 'Sign in to Commerce Ops' title", () => {
     renderWithI18n(<LoginPage onSuccess={onSuccess} />);
     expect(
-      screen.getByText(/sign in to multica/i),
+      screen.getByText(/sign in to commerce ops/i),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/enter your email to get a sign-in code/i),
@@ -167,10 +167,10 @@ describe("LoginPage", () => {
 
     expect(screen.getByText(/by continuing, you agree to the/i)).toBeInTheDocument();
     const terms = screen.getByRole("link", { name: "Terms of Service" });
-    expect(terms).toHaveAttribute("href", "https://multica.ai/terms");
+    expect(terms).toHaveAttribute("href", "/terms");
     expect(terms).toHaveAttribute("target", "_blank");
     const privacy = screen.getByRole("link", { name: "Privacy Policy" });
-    expect(privacy).toHaveAttribute("href", "https://multica.ai/privacy");
+    expect(privacy).toHaveAttribute("href", "/privacy");
     expect(privacy).toHaveAttribute("target", "_blank");
   });
 
@@ -620,7 +620,7 @@ describe("LoginPage", () => {
     );
 
     expect(
-      screen.getByText(/sign in to multica/i),
+      screen.getByText(/sign in to commerce ops/i),
     ).toBeInTheDocument();
   });
 
@@ -821,7 +821,7 @@ describe("LoginPage", () => {
     await user.click(screen.getByRole("button", { name: /back/i }));
 
     expect(
-      screen.getByText(/sign in to multica/i),
+      screen.getByText(/sign in to commerce ops/i),
     ).toBeInTheDocument();
   });
 

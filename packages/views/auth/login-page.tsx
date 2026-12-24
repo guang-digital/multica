@@ -43,8 +43,8 @@ import {
 
 export { validateCliCallback, formatCliCallbackHost, redirectToCliCallback };
 
-const TERMS_URL = "https://multica.ai/terms";
-const PRIVACY_URL = "https://multica.ai/privacy";
+const TERMS_URL = "/terms";
+const PRIVACY_URL = "/privacy";
 const OTP_ERROR_CLEAR_DELAY_MS = 260;
 
 // Types
@@ -82,6 +82,9 @@ interface LoginPageProps {
    *  app?" prompt; desktop omits it (a download prompt inside the app
    *  would be absurd). */
   extra?: ReactNode;
+  /** Render without the full-viewport centering wrapper, so a host page can
+   *  supply its own split-screen frame while reusing the exact same form. */
+  frameless?: boolean;
 }
 
 // Component
@@ -94,6 +97,7 @@ export function LoginPage({
   onTokenObtained,
   onGoogleLogin,
   extra,
+  frameless = false,
 }: LoginPageProps) {
   const { t } = useT("auth");
   const qc = useQueryClient();
@@ -336,7 +340,13 @@ export function LoginPage({
         : "email";
 
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-6">
+    <div
+      className={
+        frameless
+          ? "flex w-full flex-col items-center justify-center gap-6"
+          : "flex min-h-svh flex-col items-center justify-center gap-6"
+      }
+    >
       <Card className="w-full max-w-sm py-0" data-slot="login-card">
         <AnimatedHeight>
           <motion.div

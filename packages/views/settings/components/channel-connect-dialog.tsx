@@ -17,8 +17,6 @@ import {
 import { Input } from "@multica/ui/components/ui/input";
 import { Label } from "@multica/ui/components/ui/label";
 import { useT } from "../../i18n";
-import { docsLocalePrefix } from "../../common/docs-locale";
-import { openExternal } from "../../platform";
 import { IntegrationChannelIcon } from "./integration-channel-icon";
 import {
   CHANNEL_INTEGRATIONS,
@@ -82,7 +80,7 @@ function ChannelConnectSteps({
   onClose: () => void;
   onBusyChange: (busy: boolean) => void;
 }) {
-  const { t, i18n } = useT("settings");
+  const { t } = useT("settings");
   const { wsId, queries, connections, isAdmin, canManage, available } =
     useMessagingChannels();
   const [agentId, setAgentId] = useState(initialAgent?.id ?? "");
@@ -106,10 +104,7 @@ function ChannelConnectSteps({
     setChannel(id);
     setAuthorizing(true);
   };
-  const openGuide = () =>
-    openExternal(
-      `https://multica.ai/docs${docsLocalePrefix(i18n.language)}/${channel}-bot-integration`,
-    );
+  const openGuide = () => undefined;
   const scanWecom =
     channel === "wecom" &&
     queries.wecom.data?.scan_install_supported === true &&
@@ -229,11 +224,6 @@ function ChannelConnectSteps({
         </>
       ) : (
         <>
-          {channel === "weixin" ? null : (
-            <Button variant="link" className="w-fit p-0" onClick={openGuide}>
-              {t(($) => $.channels.setup_guide)}
-            </Button>
-          )}
           {channel === "wecom" && queries.wecom.data?.scan_install_supported ? (
             <div className="space-y-1.5">
               <Label htmlFor="channel-method">

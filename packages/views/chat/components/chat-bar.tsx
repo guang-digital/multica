@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
 import { useReducedMotion } from "@multica/core/appearance";
-import { X } from "@multica/ui/icons";
+import { Sparkles, X } from "@multica/ui/icons";
 import { UI_EASE_IN, UI_EASE_OUT, UI_MOTION_DURATION } from "@multica/ui/lib/motion";
 import { useChatStore } from "@multica/core/chat";
 import { chatSessionsOptions, pendingChatTasksOptions } from "@multica/core/chat/queries";
@@ -17,7 +17,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@multica/ui/components/ui/dropdown-menu";
-import { STAR_STROKE, starPath } from "@multica/ui/lib/multica-brand";
 import { cn } from "@multica/ui/lib/utils";
 import { Spinner } from "@multica/ui/components/ui/spinner";
 import { ActionShortcutKeycaps } from "../../common/shortcut-keycaps";
@@ -27,16 +26,6 @@ import { ChatBarHistory } from "./chat-bar-history";
 import { chatActivity, selectChatBarSessions, type ChatBarSession } from "./chat-bar-sessions";
 
 const EMPTY_SESSIONS: ChatSession[] = [];
-const STAR = starPath(STAR_STROKE);
-
-/** The star from the Multica mark, in the text colour. */
-function MulticaStar() {
-  return (
-    <svg aria-hidden viewBox="0 0 100 100" fill="currentColor">
-      <path d={STAR} />
-    </svg>
-  );
-}
 const DEFAULT_MAX_CHIPS = 3;
 
 /**
@@ -295,7 +284,7 @@ export function ChatBar() {
           onClick={askMultica}
           className={BOTTOM_BAR_ITEM_CLASS}
         >
-          <MulticaStar />
+          <Sparkles aria-hidden />
           {askLabel}
         </button>
       </TooltipHint>

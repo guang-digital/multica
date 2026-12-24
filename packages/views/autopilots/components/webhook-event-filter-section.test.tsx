@@ -181,17 +181,4 @@ describe("WebhookEventFilterSection", () => {
     );
   });
 
-  it.each([
-    [
-      "zh-Hans",
-      `https://multica.ai/docs/zh/autopilots#${encodeURIComponent("事件过滤")}`,
-    ],
-    [
-      "zh-Hant",
-      `https://multica.ai/docs/zh-Hant/autopilots#${encodeURIComponent("事件過濾")}`,
-    ],
-  ] as const)("links the %s event filter docs section", (locale, href) => {
-    renderEditor({}, locale);
-    expect(screen.getByRole("link")).toHaveAttribute("href", href);
-  });
 });

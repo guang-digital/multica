@@ -26,8 +26,9 @@ import {
 import { Button } from "@multica/ui/components/ui/button";
 import { Loader2 } from "@multica/ui/icons";
 import { CliCallbackError } from "@/features/auth/cli-callback-error";
+import { CommerceAuthShell } from "@/features/commerce/commerce-auth-shell";
+import { CommerceLockup } from "@/features/commerce/brand";
 import { setLoggedInCookie } from "@/features/auth/auth-cookie";
-import Link from "next/link";
 import {
   LoginPage,
   validateCliCallback,
@@ -270,35 +271,28 @@ function LoginPageContent() {
   }
 
   return (
-    <LoginPage
-      onSuccess={handleSuccess}
-      google={
-        googleClientId
-          ? {
-              clientId: googleClientId,
-              redirectUri: `${window.location.origin}/auth/callback`,
-              statePayload: googleStatePayload,
-            }
-          : undefined
-      }
-      cliCallback={
-        cliCallbackRaw && isValidCliCallback
-          ? { url: cliCallbackRaw, state: cliState }
-          : undefined
-      }
-      onTokenObtained={setLoggedInCookie}
-      extra={
-        <span className="text-caption text-muted-foreground">
-          {t(($) => $.web.prefer_desktop)}{" "}
-          <Link
-            href="/download"
-            className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground/70"
-          >
-            {t(($) => $.web.download)}
-          </Link>
-        </span>
-      }
-    />
+    <CommerceAuthShell>
+      <LoginPage
+        frameless
+        logo={<CommerceLockup />}
+        onSuccess={handleSuccess}
+        google={
+          googleClientId
+            ? {
+                clientId: googleClientId,
+                redirectUri: `${window.location.origin}/auth/callback`,
+                statePayload: googleStatePayload,
+              }
+            : undefined
+        }
+        cliCallback={
+          cliCallbackRaw && isValidCliCallback
+            ? { url: cliCallbackRaw, state: cliState }
+            : undefined
+        }
+        onTokenObtained={setLoggedInCookie}
+      />
+    </CommerceAuthShell>
   );
 }
 

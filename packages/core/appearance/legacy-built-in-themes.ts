@@ -22,7 +22,7 @@ function legacyTheme(
   return {
     ...theme,
     apiVersion: THEME_API_VERSION,
-    author: "Multica",
+    author: "官方",
     version: LEGACY_BUILT_IN_THEME_VERSION,
     css: [themeTokensCss(theme), theme.css].filter(Boolean).join("\n\n"),
   };
